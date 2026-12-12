@@ -561,9 +561,8 @@ h3{ font-size: 1.15rem; }
 .reveal-right.is-visible{ transform: none; }
 
 @media (prefers-reduced-motion: reduce){
-  .reveal{ opacity: 1 !important; transform: none !important; filter: none !important; }
-  *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   html{ scroll-behavior:auto; }
+  .float-anim, .marquee-track{ animation: none !important; }
 }
 
 /* ---------- responsive ---------- */

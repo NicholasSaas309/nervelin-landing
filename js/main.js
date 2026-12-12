@@ -34,8 +34,6 @@
   });
 
   // Reveal-on-scroll: mark content so it animates in as the user scrolls.
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   // Auto-apply .reveal to the main building blocks (keeps markup clean and
   // guarantees every section animates in, even newly added ones).
   var autoRevealSelectors = [
@@ -64,7 +62,7 @@
   });
 
   var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  if ("IntersectionObserver" in window) {
     var revealObserver = new IntersectionObserver(
       function (entries, obs) {
         entries.forEach(function (entry) {
@@ -74,9 +72,15 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }
     );
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
+    // Wait two frames so the hidden (opacity:0) state paints first — this makes
+    // even above-the-fold elements animate in instead of appearing instantly.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      });
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
