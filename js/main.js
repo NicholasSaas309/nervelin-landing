@@ -33,9 +33,37 @@
     });
   });
 
-  // Reveal-on-scroll for elements marked .reveal.
-  var revealEls = document.querySelectorAll(".reveal");
+  // Reveal-on-scroll: mark content so it animates in as the user scrolls.
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Auto-apply .reveal to the main building blocks (keeps markup clean and
+  // guarantees every section animates in, even newly added ones).
+  var autoRevealSelectors = [
+    ".hero-copy", ".hero-art", ".section-head", ".benefit-card", ".badge-row",
+    ".split-copy", ".split-art", ".callout", ".video-frame", ".review-card",
+    ".price-card", ".guarantee-card", ".faq-item", ".final-cta .container"
+  ];
+  autoRevealSelectors.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) { el.classList.add("reveal"); });
+  });
+
+  // Stagger children within each group so cards cascade in nicely.
+  var staggerGroups = [
+    ".benefit-grid", ".review-grid", ".pricing-grid", ".video-row",
+    ".badge-row", ".faq-list", ".footer-grid"
+  ];
+  staggerGroups.forEach(function (groupSel) {
+    document.querySelectorAll(groupSel).forEach(function (group) {
+      var kids = group.children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].classList.contains("reveal") && !kids[i].style.transitionDelay) {
+          kids[i].style.setProperty("--reveal-delay", (i * 0.09).toFixed(2) + "s");
+        }
+      }
+    });
+  });
+
+  var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     var revealObserver = new IntersectionObserver(
       function (entries, obs) {
@@ -46,7 +74,7 @@
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
     );
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {

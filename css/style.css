@@ -537,11 +537,31 @@ h3{ font-size: 1.15rem; }
   font-size: 1.6rem; cursor: pointer;
 }
 
-/* ---------- reveal ---------- */
-.reveal{ opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
-.reveal.is-visible{ opacity: 1; transform: none; }
+/* ---------- reveal on scroll ---------- */
+.reveal{
+  opacity: 0;
+  transform: translateY(44px) scale(.985);
+  filter: blur(6px);
+  transition:
+    opacity .9s cubic-bezier(.16,.84,.26,1),
+    transform .9s cubic-bezier(.16,.84,.26,1),
+    filter .9s cubic-bezier(.16,.84,.26,1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* directional variants */
+.reveal-left{ transform: translateX(-54px); }
+.reveal-right{ transform: translateX(54px); }
+.reveal-left.is-visible,
+.reveal-right.is-visible{ transform: none; }
 
 @media (prefers-reduced-motion: reduce){
+  .reveal{ opacity: 1 !important; transform: none !important; filter: none !important; }
   *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   html{ scroll-behavior:auto; }
 }
